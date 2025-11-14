@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    
+    <!-- 1. Link Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- 2. Link Font Awesome for Icons (like the menu) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- 3. Custom CSS Styles -->
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            text-decoration: none;
+            outline: none;
+            border: none;
+            scroll-behavior: smooth;
+        }
+
+        html {
+            font-size: 62.5%; /* 10px = 1rem */
+            overflow-x: hidden;
+        }
+
+        body {
+            background: #f0f2f5;
+            color: #333;
+        }
+
+        /* Gradient for backgrounds */
+        .gradient-bg {
+            background: linear-gradient(-45deg, #fbc2eb, #a6c1ee, #f093fb, #f5576c);
+            background-size: 400% 400%;
+            animation: gradient-flow 15s ease infinite;
+        }
+
+        @keyframes gradient-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 10rem 9% 2rem;
+        }
+
+        /* Header / Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 9%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: all 0.3s ease;
+            box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.1);
+        }
+
+        .header.sticky {
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #f5576c;
+        }
+
+        .navbar a {
+            font-size: 1.7rem;
+            color: #555;
+            margin-left: 3.5rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .navbar a:hover,
+        .navbar a.active {
+            color: #f093fb;
+        }
+
+        #menu-icon {
+            font-size: 3.6rem;
+            color: #555;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* Home Section */
+        #home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* particles.js container */
+        #particles-js {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .home-content {
+            position: relative;
+            z-index: 2;
+            max-width: 60rem;
+        }
+
+        .home-content h3 {
+            font-size: 3.2rem;
+            font-weight: 700;
+        }
+
+        .home-content h1 {
+            font-size: 7rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-top: 1rem;
+            /* TODO: Change this name */
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        .home-content p {
+            font-size: 1.8rem;
+            margin: 2rem 0 4rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 2.8rem;
+            background: #fff;
+            border-radius: 4rem;
+            box-shadow: 0 0 1rem rgba(0,0,0,0.1);
+            font-size: 1.6rem;
+            color: #f5576c;
+            letter-spacing: 0.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 2rem rgba(0,0,0,0.2);
+        }
+
+        /* Message Section */
+        #message {
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .section-heading {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 4rem;
+            color: #f5576c;
+        }
+        
+        .message-content {
+            max-width: 80rem;
+        }
+        
+        .message-content p {
+            font-size: 1.7rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .message-content .signature {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-top: 3rem;
+            color: #f093fb;
+        }
+
+        /* Reasons Section */
+        #reasons {
+            background: #fff0f5; /* Light pink background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 5; /* Ensure it's above footer but below header */
+        }
+
+        .reasons-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 90rem;
+        }
+
+        .love-note-box {
+            background: white;
+            padding: 4rem;
+            border-radius: 2rem;
+            box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.1);
+            max-width: 70rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .love-note-box .heart-icon {
+            font-size: 3rem;
+            color: #f5576c;
+            animation: pulse 1.5s infinite;
+        }
+
+        #love-note-text {
+            font-size: 2.4rem;
+            font-weight: 600;
+            color: #555;
+            min-height: 10rem; /* Ensure box doesn't resize */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        /* Fading animation class */
+        #love-note-text.fade-out {
+            opacity: 0;
+        }
+
+        /* Floating Hearts Animation */
+        @keyframes float-heart {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -5rem; /* Start off-screen */
+            font-size: 2rem; /* Size of heart */
+            color: #f5576c;
+            opacity: 0.7;
+            animation: float-heart 10s linear; /* Remove 'infinite' here, JS will handle removal */
+            z-index: 1;
+            text-shadow: 0 0 5px #fff;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Music Toggle Button */
+        .music-btn {
+            position: fixed;
+            bottom: 3rem;
+            right: 3rem;
+            z-index: 99;
+            width: 5rem;
+            height: 5rem;
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: pulse-btn 2s infinite;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            animation-play-state: paused;
+        }
+
+        @keyframes pulse-btn {
+            0% { box-shadow: 0 0 0 0 rgba(245, 87, 108, 0.7); }
+            70% { box-shadow: 0 0 0 1.5rem rgba(245, 87, 108, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 87, 108, 0); }
+        }
+
+        /* Footer */
+        .footer {
+            padding: 2rem 9%;
+            background: #333;
+            color: white;
+            text-align: center;
+        }
+        
+        .footer p {
+            font-size: 1.4rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            html {
+                font-size: 55%; /* 9px */
+            }
+        }
+
+        @media (max-width: 991px) {
+            .header {
+                padding: 2rem 3%;
+            }
+            section {
+                padding: 10rem 3% 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #menu-icon {
+                display: block;
+            }
+
+            .navbar {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                padding: 1rem 3%;
+                background: #fff;
+                border-top: 0.1rem solid rgba(0, 0, 0, 0.2);
+                box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+                /* Hide/show */
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-out;
+            }
+            
+            .navbar.active {
+                max-height: 30rem; /* Approx height for 3 links */
+            }
+
+            .navbar a {
+                display: block;
+                font-size: 2rem;
+                margin: 3rem 0;
+                text-align: center;
+            }
+
+            .home-content h1 {
+                font-size: 5rem;
+            }
+
+            .love-note-box {
+                flex-direction: column;
+                padding: 2.5rem;
+                max-width: 90%;
+            }
+            #love-note-text {
+                font-size: 2rem;
+                min-height: 8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Header -->
+    <header class="header">
+        <a href="#" class="logo">Birthday! <i class="fa-solid fa-cake-candles"></i></a>
+
+        <nav class="navbar">
+            <a href="#home" class="active">Home</a>
+            <a href="#message">Message</a>
+            <a href="#reasons">Reasons</a>
+        </nav>
+
+        <i class="fas fa-bars" id="menu-icon"></i>
+    </header>
+
+    <!-- 2. Home Section -->
+    <section class="home gradient-bg" id="home">
+        <!-- This div is for particles.js -->
+        <div id="particles-js"></div>
+        
+        <div class="home-content">
+            <h3>Happy Birthday</h3>
+            <!-- TODO: Change this name -->
+            <h1>Richie Rich!</h1>
+            <p>Wishing you the most amazing day, filled with joy, laughter, and all the things you love.</p>
+            <a href="#message" class="btn">Read My Message</a>
+        </div>
+    </section>
+
+    <!-- 3. Message Section -->
+    <section class="message" id="message">
+        <h2 class="section-heading">A Message For You</h2>
+        
+        <div class="message-content">
+            <!-- TODO: Edit this message -->
+            <p>
+                From the moment we met, my world became brighter. You bring so much joy, laughter, and warmth to every single day. 
+                Watching you grow and achieve your dreams is my greatest privilege.
+		Celebrating you today is the easiest thing in the world, because I celebrate you every day.
+		Every single day with you is my new favorite day. Happy birthday to the person who gave me all my favorite memories.
+		I'm not just celebrating the day you were born, I'm celebrating the day my world changed for the better.
+		My favorite part of my life is sharing it with you. Happy birthday, my love.
+		You are my anchor, my sunshine, and my greatest adventure.
+		Before you, I didn't know what true happiness felt like. You are my home.
+            </p>
+            <p>
+                Today is all about celebrating you! I hope your day is as amazing, brilliant, and beautiful as you are.
+            </p>
+            
+            <!-- TODO: Edit your name -->
+            <p class="signature">
+                With all my love,
+                <br>
+                Sohail Shaikh
+            </p>
+        </div>
+    </section>
+
+    <!-- 4. Reasons Section -->
+    <section class="reasons" id="reasons">
+        <h2 class="section-heading" style="text-align: center; z-index: 2;">A Few Reasons Why...</h2>
+
+        <div class="reasons-container">
+            <!-- Floating hearts will be added here by JS -->
+            <div class="love-note-box">
+                <i class="fa-solid fa-heart heart-icon"></i>
+                <!-- TODO: Edit the messages in the JavaScript array! -->
+                <p id="love-note-text">You are my sunshine.</p>
+                <i class="fa-solid fa-heart heart-icon"></i>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 5. Footer -->
+    <footer class="footer">
+        <p>Created with <i class="fa-solid fa-heart" style="color: #f5576c;"></i> just for you.</p>
+    </footer>
+
+    <!-- Music Player -->
+    <!-- TODO: Replace this 'src' link with the URL of your own music file! -->
+    <"C:\Users\Sohail Shaikh\Downloads\happy-birthday-357371.mp3">
+
+    <!-- Music Toggle Button -->
+    <button id="music-toggle" class="music-btn">
+        <i class="fa-solid fa-play"></i>
+    </button>
+
+
+    <!-- 4. JavaScript Libraries -->
+    
+    <!-- particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <!-- 5. Custom JavaScript -->
+    <script>
+        // --- Mobile Menu Toggle ---
+        let menuIcon = document.querySelector('#menu-icon');
+        let navbar = document.querySelector('.navbar');
+
+        menuIcon.onclick = () => {
+            menuIcon.classList.toggle('fa-xmark'); // Toggle to 'X' icon
+            navbar.classList.toggle('active'); // Toggle mobile nav visibility
+        };
+
+        // --- Music Toggle ---
+        const music = document.getElementById('birthday-music');
+        const musicBtn = document.getElementById('music-toggle');
+        const musicIcon = musicBtn.querySelector('i');
+
+        if (music && musicBtn) {
+            musicBtn.onclick = () => {
+                if (music.paused) {
+                    music.play().catch(error => {
+                        console.log("Music play failed - user interaction needed.");
+                    });
+                    musicIcon.classList.remove('fa-play');
+                    musicIcon.classList.add('fa-pause');
+                    musicBtn.style.animationPlayState = 'paused'; // Stop pulsing
+                } else {
+                    music.pause();
+                    musicIcon.classList.remove('fa-pause');
+                    musicIcon.classList.add('fa-play');
+                    musicBtn.style.animationPlayState = 'running'; // Start pulsing
+                }
+            };
+        }
+
+        // --- Sticky Header & Active Nav Link ---
+        let sections = document.querySelectorAll('section');
+        let navLinks = document.querySelectorAll('header nav a');
+        let header = document.querySelector('.header');
+
+        window.onscroll = () => {
+            // Sticky header
+            header.classList.toggle('sticky', window.scrollY > 100);
+
+            // Active nav link on scroll
+            sections.forEach(sec => {
+                let top = window.scrollY;
+                let offset = sec.offsetTop - 150;
+                let height = sec.offsetHeight;
+                let id = sec.getAttribute('id');
+
+                if (top >= offset && top < offset + height) {
+                    navLinks.forEach(links => {
+                        links.classList.remove('active');
+                        document.querySelector('header nav a[href*=' + id + ']').classList.add('active');
+                    });
+                };
+            });
+            
+            // Close mobile menu on scroll or nav link click
+            menuIcon.classList.remove('fa-xmark');
+            navbar.classList.remove('active');
+        };
+
+        // --- Love Notes Cycling Text ---
+        // TODO: Edit this list with your own personal messages!
+        const loveNotes = [
+            "You bring so much joy to my life.",
+            "Your smile is my favorite thing.",
+            "You're the kindest person I know.",
+            "I love your sense of humor.",
+            "You always know how to make me feel better.",
+            "You are my sunshine on a cloudy day.",
+            "I'm so lucky to have you."
+        ];
+        
+        let noteIndex = 0;
+        const noteElement = document.getElementById('love-note-text');
+
+        if (noteElement) { // Check if element exists
+            setInterval(() => {
+                // Fade out
+                noteElement.classList.add('fade-out');
+                
+                setTimeout(() => {
+                    // Change text
+                    noteIndex = (noteIndex + 1) % loveNotes.length;
+                    noteElement.textContent = loveNotes[noteIndex];
+                    
+                    // Fade in
+                    noteElement.classList.remove('fade-out');
+                }, 500); // Match CSS transition time
+
+            }, 4000); // Change note every 4 seconds
+        }
+
+        // --- Floating Hearts Animation ---
+        const reasonsSection = document.getElementById('reasons');
+
+        if (reasonsSection) { // Check if section exists
+            function createFloatingHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = '<i class="fa-solid fa-heart"></i>';
+                
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 5 + 8) + 's'; // 8-13 seconds
+                heart.style.fontSize = (Math.random() * 1.5 + 1.5) + 'rem'; // 1.5-3rem size
+                
+                reasonsSection.appendChild(heart);
+                
+                // Remove heart after animation
+                setTimeout(() => {
+                    heart.remove();
+                }, 13000); // A bit longer than max animation time
+            }
+            
+            // Create a new heart every 800ms
+            setInterval(createFloatingHeart, 800);
+        }
+
+        // --- particles.js Config ---
+        // This is a standard config, similar to the one in the repo
+        particlesJS("particles-js", {
+            "particles": {
+                "number": {
+                    "value": 80, // Number of particles
+                    "density": {
+                        "enable": true,
+                        "value_area": 800
+                    }
+                },
+                "color": {
+                    "value": "#ffffff" // Particle color
+                },
+                "shape": {
+                    "type": "circle",
+                    "stroke": {
+                        "width": 0,
+                        "color": "#000000"
+                    },
+                    "polygon": {
+                        "nb_sides": 5
+                    }
+                },
+                "opacity": {
+                    "value": 0.5,
+                    "random": false,
+                    "anim": {
+                        "enable": false,
+                        "speed": 1,
+                        "opacity_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 3,
+                    "random": true,
+                    "anim": {
+                        "enable": false,
+                        "speed": 40,
+                        "size_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#ffffff",
+                    "opacity": 0.4,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 6,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false,
+                    "attract": {
+                        "enable": false,
+                        "rotateX": 600,
+                        "rotateY": 1200
+                    }
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "repulse" // Particles move away on hover
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push" // Add particles on click
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 400,
+                        "line_linked": {
+                            "opacity": 1
+                        }
+                    },
+                    "bubble": {
+                        "distance": 400,
+                        "size": 40,
+                        "duration": 2,
+                        "opacity": 8,
+                        "speed": 3
+                    },
+                    "repulse": {
+                        "distance": 200,
+                        "duration": 0.4
+                    },
+                    "push": {
+                        "particles_nb": 4
+                    },
+                    "remove": {
+                        "particles_nb": 2
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+
+    </script>
+</body>
+</html>
